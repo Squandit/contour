@@ -1,0 +1,13 @@
+[package]
+name = "contour-sound"
+description = "Sound logic with no engine in it: the beeps, footstep timing and surfaces, breathing."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+contour-map.workspace = true
+contour-rules.workspace = true
+
+[lints]
+workspace = true

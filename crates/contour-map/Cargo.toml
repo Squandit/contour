@@ -1,0 +1,11 @@
+[package]
+name = "contour-map"
+description = "Map model: symbols, objects, geometry, georeferencing, courses."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

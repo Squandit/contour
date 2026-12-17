@@ -1,0 +1,24 @@
+/target
+**/*.rs.bk
+*.pdb
+
+# Editor and OS junk
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# OOM autosave and backup files
+*.omap.autosave
+*.xmap.autosave
+*.bak
+/target-lite
+/target-*/
+
+# Subagent worktrees
+/.claude/worktrees/
+/screenshot.png
+/shots/
+
+# Your own maps that can't be shared (the sprint test map lives here).
+maps/local-*/

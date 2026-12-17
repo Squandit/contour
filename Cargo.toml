@@ -1,0 +1,48 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+publish = false
+
+# Versions are pinned here once so every crate uses the same ones.
+# Bevy is only upgraded between roadmap phases, never during one.
+[workspace.dependencies]
+contour-map = { path = "crates/contour-map" }
+contour-formats = { path = "crates/contour-formats" }
+contour-terrain = { path = "crates/contour-terrain" }
+contour-rules = { path = "crates/contour-rules" }
+contour-render = { path = "crates/contour-render" }
+contour-sound = { path = "crates/contour-sound" }
+contour-world = { path = "crates/contour-world" }
+
+bevy = { version = "=0.19.1", default-features = false }
+thiserror = "2"
+roxmltree = "0.21"
+tiny-skia = "0.12"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "1"
+toml_edit = "0.25"
+i_overlay = "9.0.1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Bevy is painfully slow at opt-level 0. Optimise dependencies fully and our
+# own code a little, so debug builds still run at a usable frame rate.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

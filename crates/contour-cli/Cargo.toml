@@ -1,0 +1,22 @@
+[package]
+name = "contour-cli"
+description = "Developer tool for inspecting maps and generated terrain."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "contour"
+path = "src/main.rs"
+
+[dependencies]
+contour-map.workspace = true
+contour-formats.workspace = true
+contour-render.workspace = true
+contour-terrain.workspace = true
+contour-world.workspace = true
+tiny-skia.workspace = true
+clap.workspace = true
+
+[lints]
+workspace = true

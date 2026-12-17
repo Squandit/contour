@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  # A push that only touches docs can't break the build, and starting a run
+  # for it would cancel the real one in progress (see concurrency below).
+  push:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+  pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+# A newer push makes older runs pointless, so cancel them.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: fmt, clippy, test (Arch)
+    runs-on: ubuntu-latest
+    # The runner's disk can't hold Bevy's debug build with debug info and
+    # the release build for the smoke test at once ("No space left on
+    # device" on 11 October 2026). No debug info in CI builds.
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    # Arch is the main target, so CI runs in an Arch container.
+    container: archlinux:latest
+    steps:
+      - name: Install toolchain and build deps
+        run: >
+          pacman -Syu --noconfirm --needed base-devel git rust pkgconf
+          alsa-lib systemd-libs wayland libxkbcommon libx11 libxcursor
+          libxrandr libxi vulkan-icd-loader
+
+      - uses: actions/checkout@v4
+
+      # Saves the build even when a later step fails, so Bevy isn't compiled
+      # from scratch after every red run.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-on-failure: true
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      # Plays the whole game headless (no window or GPU): menus, loading a
+      # real map, a run, pause, results, the course setter. Catches the
+      # runtime panics clippy can't, like a bundle with a component twice.
+      # Release, because loading a map is slow without optimisation.
+      # Make room for the release build: the debug one is done with.
+      - name: Free the debug build
+        run: rm -rf target/debug
+
+      - name: Smoke test (release)
+        run: cargo test --release -p contour-game --test smoke --locked -- --nocapture

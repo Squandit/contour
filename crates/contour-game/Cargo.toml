@@ -1,0 +1,19 @@
+[package]
+name = "contour-game"
+description = "The game itself, built on Bevy."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+contour-map.workspace = true
+contour-formats.workspace = true
+contour-render.workspace = true
+contour-terrain.workspace = true
+contour-rules.workspace = true
+contour-world.workspace = true
+contour-sound.workspace = true
+bevy = { workspace = true, features = ["default", "wayland", "mp3"] }
+
+[lints]
+workspace = true

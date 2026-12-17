@@ -1,0 +1,16 @@
+[package]
+name = "contour-render"
+description = "Draws maps and course overprint to images, in OCAD's colour order."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+contour-map.workspace = true
+tiny-skia.workspace = true
+
+[dev-dependencies]
+contour-formats.workspace = true
+
+[lints]
+workspace = true
